@@ -7,9 +7,13 @@ Devices and alerts share an in-memory repository. Both are cleared when the serv
 Run the API from the project root:
 
 ```bash
-uvicorn app.main:app --reload
+python -m uvicorn app.main:app --reload
 ```
 
 API documentation is available at `http://127.0.0.1:8000/docs`.
 
 Run tests with `pytest`.
+
+## Python Runtime
+
+Uvicorn is the ASGI server and FastAPI is the ASGI application. ASGI supports async endpoints such as the simulated probe. Probe existence checks use a synchronous dependency, which FastAPI runs in its worker pool; synchronous SQLAlchemy lookups therefore do not block the async event loop. This differs from the older synchronous WSGI request/response interface.

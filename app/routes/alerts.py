@@ -1,11 +1,14 @@
-from fastapi import APIRouter
+from fastapi import APIRouter, Depends
 
-from app.dependencies import device_repository
+from app.dependencies import get_device_repository
 from app.models import AlertResponse
+from app.repositories.contracts import DeviceRepository
 
 router = APIRouter(prefix="/alerts", tags=["alerts"])
 
 
 @router.get("", response_model=list[AlertResponse])
-def list_alerts() -> list[AlertResponse]:
-    return device_repository.list_alerts()
+def list_alerts(
+    repository: DeviceRepository = Depends(get_device_repository),
+) -> list[AlertResponse]:
+    return repository.list_alerts()
