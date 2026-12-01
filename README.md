@@ -1,6 +1,8 @@
-# Device API
+# NetPulse API
 
-A small FastAPI modular monolith with route, service, repository, and event responsibilities. Device data is held in memory and resets when the process restarts.
+A small FastAPI modular monolith with route, service, repository, and event responsibilities. It includes a device summary and a simulated asynchronous probe.
+
+Devices and alerts share an in-memory repository. Both are cleared when the server restarts; probes are simulated and do not contact real devices.
 
 Run the API from the project root:
 

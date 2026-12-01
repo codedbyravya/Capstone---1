@@ -1,7 +1,6 @@
 import ipaddress
 from datetime import datetime
 from typing import Literal
-from uuid import UUID
 
 from pydantic import BaseModel, Field, field_validator
 
@@ -18,6 +17,7 @@ def _validate_ipv4(value: str) -> str:
 
 
 class DeviceCreate(BaseModel):
+    device_id: str = Field(min_length=1, max_length=100)
     name: str = Field(min_length=1, max_length=100)
     device_type: DeviceType
     ip_address: str
@@ -30,7 +30,7 @@ class DeviceCreate(BaseModel):
 
 
 class DeviceResponse(BaseModel):
-    device_id: UUID
+    device_id: str
     name: str
     device_type: DeviceType
     ip_address: str
@@ -47,9 +47,22 @@ class StatusUpdate(BaseModel):
 
 
 class AlertResponse(BaseModel):
-    device_id: UUID
+    device_id: str
     message: str
     timestamp: datetime
+
+
+class DeviceSummary(BaseModel):
+    total_devices: int
+    online_count: int
+    offline_count: int
+    device_types: list[DeviceType]
+
+
+class ProbeResponse(BaseModel):
+    device_id: str
+    reachable: bool
+    simulated: bool
 
 
 class HealthResponse(BaseModel):

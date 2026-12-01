@@ -1,26 +1,31 @@
 from collections import defaultdict
 from dataclasses import dataclass
-from datetime import datetime
+from datetime import datetime, timezone
 from typing import Callable
-from uuid import UUID
 
-from app.repositories.device_repository import InMemoryDeviceRepository
+from app.models import AlertResponse
+from app.repositories.contracts import DeviceRepository
 
 
-def create_offline_alert(repository: InMemoryDeviceRepository, device_id: UUID) -> None:
-    # TODO: Implement offline alert creation in Step 6.
-    pass
+def create_offline_alert(repository: DeviceRepository, device_id: str) -> None:
+    repository.save_alert(
+        AlertResponse(
+            device_id=device_id,
+            message=f"Device {device_id} went offline",
+            timestamp=datetime.now(timezone.utc),
+        )
+    )
 
 
 @dataclass(frozen=True)
 class DeviceCreated:
-    device_id: UUID
+    device_id: str
     occurred_at: datetime
 
 
 @dataclass(frozen=True)
 class DeviceDeleted:
-    device_id: UUID
+    device_id: str
     occurred_at: datetime
 
 
