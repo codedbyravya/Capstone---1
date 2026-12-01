@@ -1,0 +1,13 @@
+# Device API
+
+A small FastAPI modular monolith with route, service, repository, and event responsibilities. Device data is held in memory and resets when the process restarts.
+
+Run the API from the project root:
+
+```bash
+uvicorn app.main:app --reload
+```
+
+API documentation is available at `http://127.0.0.1:8000/docs`.
+
+Run tests with `pytest`.
